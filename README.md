@@ -1,5 +1,9 @@
 # Lantern Tide
 
+[![make.fun bounty](https://make.fun/badge/best-card-game-20261218-0000.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+[![rank](https://make.fun/badge/best-card-game-20261218-0000/fukuda-builds/lantern-tide/rank.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+[![reward](https://make.fun/badge/best-card-game-20261218-0000/fukuda-builds/lantern-tide/reward.svg)](https://make.fun/bounty/best-card-game-20261218-0000)
+
 An original card game for make.fun's "Make the best card game" bounty.
 You are the lighthouse keeper; the Fog Beast is coming for the light.
 
