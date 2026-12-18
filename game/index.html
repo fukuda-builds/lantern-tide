@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Tide — Keeper vs. the Fog Beast</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="sea"></div>
+  <div id="moon"></div>
+  <div id="lighthouse"><div class="beam"></div><div class="tower"></div><div class="lamp"></div></div>
+
+  <!-- Title screen -->
+  <section id="title-screen" class="screen">
+    <div class="title-card">
+      <div class="title-lantern">🏮</div>
+      <h1>LANTERN&nbsp;TIDE</h1>
+      <p class="tagline">You are the lighthouse keeper. The Fog Beast is coming for the light.</p>
+      <div class="title-cards" id="title-cards"></div>
+      <div class="howto">
+        <span>⚡ 3 lantern oil each turn</span>
+        <span>🔥 Attack &nbsp;🛡️ Shield &nbsp;🌊 Draw &nbsp;🌙 Heal</span>
+        <span>✨ Play 3 cards in one turn: <b>Resonance</b> — 3 damage + heal 2</span>
+        <span>❤️ Both start at 30 life. Shield melts each dawn.</span>
+      </div>
+      <button id="start-btn" class="big-btn">▶ &nbsp;Light the Lamp — Start Duel</button>
+      <p class="keys">Mouse: click a card &nbsp;·&nbsp; Keys 1–7: play card &nbsp;·&nbsp; Space: end turn</p>
+    </div>
+  </section>
+
+  <!-- Battle table -->
+  <section id="battle-screen" class="screen hidden">
+    <div id="enemy-row" class="fighter-row">
+      <div class="portrait enemy-portrait" id="enemy-portrait">
+        <div class="face">👹</div>
+        <div class="fname">FOG BEAST</div>
+        <div class="hpbar"><div id="enemy-hpfill" class="hpfill enemy-fill"></div><span id="enemy-hp" class="hpnum">30</span></div>
+        <div class="badges"><span id="enemy-shield" class="badge shield-badge">🛡️ 0</span><span id="enemy-energy" class="badge energy-badge">⚡ 3</span></div>
+      </div>
+      <div id="enemy-hand" class="hand enemy-hand"></div>
+      <div class="pile-box">
+        <div class="pile" id="enemy-deck">🂠<span id="enemy-deck-n">20</span></div>
+        <div class="pile-label">Beast deck</div>
+        <div id="intent" class="intent">Intent: ?</div>
+      </div>
+    </div>
+
+    <div id="middle">
+      <div id="log"></div>
+      <div id="resonance" class="resonance"></div>
+      <div id="banner" class="banner hidden"></div>
+    </div>
+
+    <div id="player-row" class="fighter-row">
+      <div class="portrait player-portrait" id="player-portrait">
+        <div class="face">🧑‍✈️</div>
+        <div class="fname">KEEPER (YOU)</div>
+        <div class="hpbar"><div id="player-hpfill" class="hpfill player-fill"></div><span id="player-hp" class="hpnum">30</span></div>
+        <div class="badges"><span id="player-shield" class="badge shield-badge">🛡️ 0</span><span id="player-energy" class="badge energy-badge">⚡ 3/3</span></div>
+      </div>
+      <div id="player-hand" class="hand player-hand"></div>
+      <div class="pile-box">
+        <div class="pile" id="player-deck">🂠<span id="player-deck-n">20</span></div>
+        <div class="pile-label">Your deck</div>
+        <button id="end-turn" class="end-btn">End Turn ⏭</button>
+        <button id="sound-btn" class="small-btn">🔊 Sound on</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Win / loss screen -->
+  <section id="end-screen" class="screen hidden">
+    <div class="title-card end-card">
+      <div class="title-lantern" id="end-icon">🏆</div>
+      <h1 id="end-title">DAWN BREAKS</h1>
+      <p class="tagline" id="end-text">The fog retreats. The light holds.</p>
+      <div class="stats" id="end-stats"></div>
+      <button id="again-btn" class="big-btn">↻ &nbsp;Play Again</button>
+      <p class="keys">Press R to restart</p>
+    </div>
+  </section>
+
+  <div id="floaters"></div>
+  <div id="confetti"></div>
+</div>
+<script src="src/cards.js"></script>
+<script src="src/state.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/render.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
