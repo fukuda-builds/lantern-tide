@@ -2,11 +2,11 @@
 // render.js — draws the table: portraits, life bars, hands of big readable cards, log, floaters.
 
 
-const { SUITS, cardValue, MAX_LIFE, beastIntent } = window.LT;
+const { SUITS, cardValue, beastIntent, NIGHTS } = window.LT;
 const $ = (id) => document.getElementById(id);
 
 function showScreen(name) {
-  for (const id of ["title-screen", "battle-screen", "end-screen"]) {
+  for (const id of ["title-screen", "battle-screen", "draft-screen", "end-screen"]) {
     $(id).classList.toggle("hidden", id !== name);
   }
 }
@@ -36,18 +36,24 @@ function cardBack() {
 }
 
 function renderFighter(prefix, fighter) {
-  $(`${prefix}-hp`).textContent = Math.max(0, fighter.life);
-  $(`${prefix}-hpfill`).style.width = `${Math.max(0, (fighter.life / MAX_LIFE) * 100)}%`;
+  $(`${prefix}-hp`).textContent = `${Math.max(0, fighter.life)}/${fighter.maxLife}`;
+  $(`${prefix}-hpfill`).style.width = `${Math.max(0, (fighter.life / fighter.maxLife) * 100)}%`;
   $(`${prefix}-shield`).textContent = `🛡️ ${fighter.shield}`;
-  $(`${prefix}-energy`).textContent = prefix === "player"
-    ? `⚡ ${fighter.oil} oil`
-    : `⚡ ${fighter.oil} oil`;
+  $(`${prefix}-energy`).textContent = `⚡ ${fighter.oil} oil`;
+  const burnEl = $(`${prefix}-burn`);
+  burnEl.textContent = `🔥 burn ${fighter.burn}`;
+  burnEl.classList.toggle("hidden", fighter.burn <= 0);
   $(`${prefix}-deck-n`).textContent = fighter.deck.length;
 }
 
 function renderBattle(state, onPlay) {
   renderFighter("player", state.player);
   renderFighter("enemy", state.enemy);
+  $("enemy-face").textContent = state.enemy.face ?? "👹";
+  $("enemy-name").textContent = state.enemy.name.toUpperCase();
+  $("night-pill").innerHTML =
+    `🌙 Night ${state.night} of ${NIGHTS.length} ` +
+    NIGHTS.map((n) => `<span class="${n.night < state.night ? "night-done" : n.night === state.night ? "night-now" : "night-todo"}">●</span>`).join("");
   $("intent").textContent = beastIntent(state);
 
   const enemyHand = $("enemy-hand");
@@ -62,9 +68,23 @@ function renderBattle(state, onPlay) {
   const played = state.player.playedThisTurn;
   $("resonance").innerHTML = state.phase === "player"
     ? `Resonance ${"●".repeat(Math.min(3, played))}${"○".repeat(Math.max(0, 3 - played))} <span>play 3 cards: 3 dmg + heal 2</span>`
-    : `Turn ${state.turn} — the Fog Beast moves…`;
+    : `Turn ${state.turn} — the ${state.enemy.name} moves…`;
   $("end-turn").disabled = !myTurn;
   $("end-turn").textContent = myTurn ? "End Turn ⏭" : "Beast's turn…";
+}
+
+// Between nights: pick 1 of 3 reward cards to add to your deck.
+function renderDraft(state, choices, onPick) {
+  $("draft-title").textContent = `DAWN OF NIGHT ${state.night}`;
+  $("draft-text").textContent =
+    `The ${state.enemy.name} dissolves. Dawn mends you fully, and the tide offers a gift — ` +
+    `choose one card to add to your deck for Night ${state.night + 1}.`;
+  $("draft-cards").replaceChildren(...choices.map((card) => {
+    const el = cardElement(card, true, () => onPick(card));
+    el.classList.add("draft-card");
+    return el;
+  }));
+  showScreen("draft-screen");
 }
 
 function floater(text, targetId, cls) {
@@ -110,22 +130,23 @@ function confettiLanterns() {
   setTimeout(() => host.replaceChildren(), 4200);
 }
 
-function renderEnd(state) {
+function renderEnd(state, campaign) {
   const won = state.winner === "player";
+  const stats = campaign?.stats ?? state.stats;
   $("end-icon").textContent = won ? "🏆" : "🌫️";
   $("end-title").textContent = won ? "DAWN BREAKS" : "THE FOG WINS";
   $("end-text").textContent = won
-    ? "The Fog Beast dissolves. Ships pass safely, and the light holds another night."
-    : "The lamp gutters out and the fog takes the shore. Light it again, Keeper.";
+    ? "Three nights, three beasts, one unbroken light. Ships pass safely, Keeper."
+    : `The lamp gutters out on Night ${state.night}. Light it again, Keeper.`;
   $("end-stats").innerHTML = `
-    <div><b>${state.turn}</b><span>turns</span></div>
-    <div><b>${state.stats.damageDealt}</b><span>damage dealt</span></div>
-    <div><b>${state.stats.cardsPlayed}</b><span>cards played</span></div>
-    <div><b>${state.stats.resonances}</b><span>resonances</span></div>`;
+    <div><b>${won ? NIGHTS.length : state.night - 1}/${NIGHTS.length}</b><span>nights survived</span></div>
+    <div><b>${stats.damageDealt}</b><span>damage dealt</span></div>
+    <div><b>${stats.cardsPlayed}</b><span>cards played</span></div>
+    <div><b>${stats.resonances}</b><span>resonances</span></div>`;
   showScreen("end-screen");
   if (won) confettiLanterns();
 }
 
-Object.assign(window.LT, { showScreen, renderBattle, renderEnd, cardElement, floater, shake, banner });
+Object.assign(window.LT, { showScreen, renderBattle, renderDraft, renderEnd, cardElement, floater, shake, banner });
 
 })();

@@ -188,3 +188,21 @@ body {
 @keyframes floatup { 0% { opacity: 0; margin-top: 16px; } 15% { opacity: 1; } 100% { opacity: 0; margin-top: -74px; } }
 #confetti span { position: absolute; top: -50px; animation: fall 3.6s ease-in forwards; }
 @keyframes fall { to { transform: translateY(112vh) rotate(340deg); } }
+
+/* Campaign: night pill, burn badge, draft screen */
+#night-pill {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4;
+  font-size: 19px; font-weight: bold; letter-spacing: 1px; color: #ffe9b0;
+  padding: 6px 20px; border-radius: 999px;
+  background: rgba(6,24,44,.85); border: 2px solid rgba(255,205,110,.55);
+}
+#night-pill .night-done { color: #7bed9f; margin-left: 8px; }
+#night-pill .night-now { color: #ffd970; margin-left: 8px; }
+#night-pill .night-todo { color: rgba(255,255,255,.3); margin-left: 8px; }
+.burn-badge { color: #ffb199; background: rgba(200,60,20,.35); }
+.draft-cards { display: flex; gap: 22px; justify-content: center; margin: 10px 0 8px; }
+.draft-cards .card { width: 168px; height: 238px; }
+.draft-cards .card:hover { transform: translateY(-14px) scale(1.05); box-shadow: 0 24px 42px rgba(0,0,0,.55), 0 0 30px var(--suit); }
+.draft-cards .card-value { font-size: 64px; }
+.draft-cards .card-name { font-size: 21px; }
+.draft-cards .card-text { font-size: 16px; }
